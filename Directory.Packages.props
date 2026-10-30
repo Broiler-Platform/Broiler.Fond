@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <BroilerUiVersion>0.1.0-preview.23</BroilerUiVersion>
-    <BroilerGraphicsVersion>0.1.0-preview.13</BroilerGraphicsVersion>
+    <BroilerUiVersion>0.1.0-preview.24</BroilerUiVersion>
+    <BroilerGraphicsVersion>0.1.0-preview.14</BroilerGraphicsVersion>
     <BroilerHostingVersion>0.1.0-preview.10</BroilerHostingVersion>
   </PropertyGroup>
   <ItemGroup>
@@ -26,9 +26,9 @@
     <PackageVersion Include="Broiler.UI.Toolbar.Standard" Version="$(BroilerUiVersion)" />
     <PackageVersion Include="Broiler.UI.Tooltip.Standard" Version="$(BroilerUiVersion)" />
     <PackageVersion Include="Broiler.UI.Window.Standard" Version="$(BroilerUiVersion)" />
-    <PackageVersion Include="Broiler.Graphics" Version="$(BroilerGraphicsVersion)" />
-    <PackageVersion Include="Broiler.Graphics.Windows" Version="$(BroilerGraphicsVersion)" />
-    <PackageVersion Include="Broiler.Graphics.Linux" Version="$(BroilerGraphicsVersion)" />
+    <PackageVersion Include="Broiler.Graphics" Version="0.1.0-preview.15" />
+    <PackageVersion Include="Broiler.Graphics.Windows" Version="0.1.0-preview.15" />
+    <PackageVersion Include="Broiler.Graphics.Linux" Version="0.1.0-preview.15" />
     <PackageVersion Include="Broiler.Hosting.Windows" Version="$(BroilerHostingVersion)" />
     <PackageVersion Include="Broiler.Hosting.Linux" Version="$(BroilerHostingVersion)" />
   </ItemGroup>
