@@ -28,6 +28,7 @@
     <PackageVersion Include="Broiler.UI.Window.Standard" Version="$(BroilerUiVersion)" />
     <PackageVersion Include="Broiler.Graphics" Version="0.1.0-preview.15" />
     <PackageVersion Include="Broiler.Graphics.Windows" Version="0.1.0-preview.15" />
+    <PackageVersion Include="Broiler.Native.Windows" Version="0.1.0-preview.12" />
     <PackageVersion Include="Broiler.Graphics.Linux" Version="0.1.0-preview.15" />
     <PackageVersion Include="Broiler.Hosting.Windows" Version="$(BroilerHostingVersion)" />
     <PackageVersion Include="Broiler.Hosting.Linux" Version="$(BroilerHostingVersion)" />

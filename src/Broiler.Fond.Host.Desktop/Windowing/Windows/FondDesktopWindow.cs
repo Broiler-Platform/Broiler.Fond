@@ -15,6 +15,7 @@ using Broiler.Graphics.Windowing;
 using Broiler.Graphics.Windows;
 using Broiler.Hosting.Windows;
 using Broiler.Input.Keyboard;
+using Broiler.Native.Windows;
 using Broiler.UI;
 using Broiler.UI.Standard;
 
@@ -98,7 +99,7 @@ public sealed class FondDesktopWindow : Direct2DWindow
     {
         if (NativeHandle != IntPtr.Zero)
         {
-            _ = DestroyWindow(NativeHandle);
+            _ = WindowNative.DestroyWindow(NativeHandle);
         }
     }
 
@@ -155,7 +156,7 @@ public sealed class FondDesktopWindow : Direct2DWindow
             {
                 if (RenderNativeHandle != IntPtr.Zero)
                 {
-                    _ = SetFocus(RenderNativeHandle);
+                    _ = WindowNative.SetFocus(RenderNativeHandle);
                 }
             }
         }
@@ -174,11 +175,4 @@ public sealed class FondDesktopWindow : Direct2DWindow
         }
         base.Dispose(disposing);
     }
-
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyWindow(IntPtr hwnd);
-
-    [DllImport("user32.dll", SetLastError = true)]
-    private static extern IntPtr SetFocus(IntPtr hWnd);
 }

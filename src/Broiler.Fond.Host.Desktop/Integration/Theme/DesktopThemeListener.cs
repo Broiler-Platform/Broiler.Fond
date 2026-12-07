@@ -164,7 +164,7 @@ public sealed class DesktopThemeListener : IDesktopThemeListener
             // Query Personalize\AppsUseLightTheme: 0 = Dark, 1 = Light
             int data = 1;
             uint pcbData = 4;
-            int status = RegGetValue(
+            int status = Broiler.Native.Windows.RegistryNative.RegGetValue(
                 HkeyCurrentUser,
                 @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
                 "AppsUseLightTheme",
@@ -214,16 +214,6 @@ public sealed class DesktopThemeListener : IDesktopThemeListener
 
         return ThemeMode.StandardLight;
     }
-
-    [DllImport("advapi32.dll", EntryPoint = "RegGetValueW", CharSet = CharSet.Unicode, SetLastError = false)]
-    private static extern int RegGetValue(
-        IntPtr hkey,
-        string subKey,
-        string value,
-        uint flags,
-        out uint type,
-        out int data,
-        ref uint pcbData);
 
     public void Dispose()
     {

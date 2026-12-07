@@ -75,7 +75,7 @@ public sealed class FondHostWindow : Direct2DWindow, IUiHostWindow, IUiWindowChr
     {
         if (!IsDisposed && NativeHandle != IntPtr.Zero)
         {
-            SetForegroundWindow(NativeHandle);
+            Broiler.Native.Windows.WindowNative.SetForegroundWindow(NativeHandle);
             InvalidateIfAlive();
         }
     }
@@ -162,7 +162,4 @@ public sealed class FondHostWindow : Direct2DWindow, IUiHostWindow, IUiWindowChr
     private static int ToClientExtent(double requested, int fallback) =>
         requested > 1 ? (int)Math.Round(requested) : fallback;
 
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetForegroundWindow(IntPtr hwnd);
 }

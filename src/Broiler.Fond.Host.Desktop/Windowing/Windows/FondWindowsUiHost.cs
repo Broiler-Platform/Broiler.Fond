@@ -2,12 +2,12 @@ namespace Broiler.Fond.Host.Desktop.Windowing.Windows;
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using Broiler.Graphics;
 using Broiler.Graphics.Geometry;
 using Broiler.Graphics.RenderList;
 using Broiler.Graphics.Windows;
+using Broiler.Native.Windows;
 using Broiler.UI;
 
 /// <summary>
@@ -82,8 +82,8 @@ public sealed class FondWindowsUiHost : IUiHost, IUiClipboardHost, IUiWindowHost
             return request;
         }
 
-        var origin = default(NativePoint);
-        if (!ClientToScreen(ownerHandle, ref origin))
+        var origin = default(WindowNative.POINT);
+        if (!WindowNative.ClientToScreen(ownerHandle, ref origin))
         {
             return request;
         }
@@ -108,15 +108,4 @@ public sealed class FondWindowsUiHost : IUiHost, IUiClipboardHost, IUiWindowHost
         }
         _hostWindows.Clear();
     }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct NativePoint
-    {
-        public int X;
-        public int Y;
-    }
-
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool ClientToScreen(IntPtr hWnd, ref NativePoint lpPoint);
 }

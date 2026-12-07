@@ -20,6 +20,7 @@
     <PackageReference Include="Broiler.Graphics.Linux" />
     <PackageReference Include="Broiler.Hosting.Windows" />
     <PackageReference Include="Broiler.Hosting.Linux" />
+    <PackageReference Include="Broiler.Native.Windows" />
     <PackageReference Include="Broiler.UI" />
     <PackageReference Include="Broiler.UI.Standard" />
   </ItemGroup>

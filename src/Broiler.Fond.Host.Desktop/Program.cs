@@ -1,9 +1,9 @@
 using System;
-using System.Runtime.InteropServices;
 using Broiler.Fond.Host.Desktop.Qualification;
 using Broiler.Fond.Host.Desktop.SelfTest;
 using Broiler.Fond.Kernel.Hosting;
 using Broiler.Fond.Kernel.Product;
+using Broiler.Native.Windows;
 using Broiler.UI.Standard;
 
 namespace Broiler.Fond.Host.Desktop;
@@ -54,7 +54,7 @@ internal static class Program
 
             if (OperatingSystem.IsWindows())
             {
-                _ = SetProcessDpiAwarenessContext(new IntPtr(-4)); // PER_MONITOR_AWARE_V2, best effort.
+                _ = WindowNative.SetProcessDpiAwarenessContext(new IntPtr(-4)); // PER_MONITOR_AWARE_V2, best effort.
                 StandardControlPaint.ApplyTheme(StandardThemeTokens.Light);
             }
 
@@ -73,8 +73,4 @@ internal static class Program
             return 1;
         }
     }
-
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetProcessDpiAwarenessContext(IntPtr dpiContext);
 }
